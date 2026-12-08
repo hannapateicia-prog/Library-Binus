@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Library and Knowledge Center Binus @Medan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<img src="logo-binus.png" alt="Logo BINUS University">
+<h1>Library and Knowledge Center Binus @Medan</h1>
+<nav>
+<button id="mv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8"/></svg>Pengunjung</button>
+<button id="ml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.500 17H20V2H6.500A2.500 2.500 0 0 0 4 4.500v15A2.500 2.500 0 0 0 6.500 22H20v-5"/></svg>Peminjaman buku</button>
+</nav>
+</header>
+<div class="tapbox">
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM6 10h4M6 14h8M16 9a4 4 0 0 1 0 6"/></svg><span id="title"></span></h2>
+<input id="tap" aria-label="Input RFID" autocomplete="off">
+<p id="msg" role="status"></p>
+<button type="button" id="manbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0"/></svg>Tidak bawa ID card? Input manual</button>
+<form id="man" hidden>
+<input id="mi" placeholder="NIM" required inputmode="numeric">
+<input id="mn" placeholder="Nama mahasiswa/i" required>
+<button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0"/></svg>Simpan data manual</button><button type="button" id="mancancel">Batal</button>
+</form>
+<form id="reg">
+<input id="rn" placeholder="Nama mahasiswa/i" required>
+<input id="ri" placeholder="NIM" required inputmode="numeric">
+<button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Daftarkan kartu</button><button type="button" id="cancel">Batal</button>
+</form>
+</div>
+<main>
+<section id="pv">
+<div class="row"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8"/></svg>Pengunjung hari ini (<span id="n">0</span>)</h2><button id="xv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Ekspor CSV</button></div>
+<div class="scroll"><table><thead><tr><th>Nama</th><th>NIM</th><th>Tanggal</th><th>Jam</th><th>Cara</th></tr></thead><tbody id="visits"></tbody></table></div>
+</section>
+<section id="pl">
+<div class="row"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.500 17H20V2H6.500A2.500 2.500 0 0 0 4 4.500v15A2.500 2.500 0 0 0 6.500 22H20v-5"/></svg>Data peminjaman</h2><button id="xl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Ekspor CSV</button></div>
+<form id="loan">
+<input id="li" placeholder="Nama" required>
+<input id="ln" placeholder="NIM (otomatis saat tap)" required>
+<input id="lb" placeholder="Judul buku" required>
+<input id="lc" placeholder="Kode buku" required>
+<label>Batas kembali<input id="ld" type="date" required></label>
+<button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Catat peminjaman</button>
+</form>
+<input id="q" placeholder="Cari nama, NIM, atau buku" aria-label="Cari peminjaman">
+<div class="scroll"><table><thead><tr><th>Peminjam</th><th>Buku</th><th>Pinjam</th><th>Batas</th><th>Status</th></tr></thead><tbody id="loans"></tbody></table></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
