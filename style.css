@@ -48,3 +48,15 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--pri)}
 .tag.out{background:#ffd9e0;color:#8f1029}
 tr[hidden]{display:none}
 @media(max-width:700px){nav .menu{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}nav .menu a{flex-direction:column;justify-content:center;padding:6px 2px;font-size:14px}}
+
+/* lebar sedang dengan jarak yang lega */
+main{max-width:1200px;padding:24px 32px 48px}
+#jamNow{margin:0 0 16px}
+.tap{padding:24px;gap:18px}
+.tap #manual{flex:1 1 320px}
+.tap #code{flex:1;min-width:0}
+details{margin-top:16px}
+.stats{gap:16px;margin-top:20px}
+h2{margin-top:32px}
+th,td{padding:12px 16px}
+@media(max-width:700px){main{padding:16px}}
